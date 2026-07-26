@@ -1,46 +1,54 @@
 {
-	"name": "npm-registry-mcp-server",
-	"version": "1.0.0",
-	"description": "Model Context Protocol (MCP) server for npm registry package metadata lookups, powered by the package-json module",
-	"license": "MIT",
-	"repository": "yuchen814/npm-registry-mcp-server",
-	"type": "module",
-	"main": "dist/server.js",
-	"bin": {
-		"npm-registry-mcp-server": "dist/server.js"
-	},
-	"files": [
-		"dist"
-	],
-	"engines": {
-		"node": ">=18"
-	},
-	"scripts": {
-		"build": "tsc",
-		"typecheck": "tsc --noEmit",
-		"dev": "tsx server.ts",
-		"start": "node dist/server.js",
-		"inspector": "npx @modelcontextprotocol/inspector npx tsx server.ts"
-	},
-	"keywords": [
-		"mcp",
-		"modelcontextprotocol",
-		"npm",
-		"registry",
-		"package",
-		"metadata",
-		"package-json",
-		"sentry"
-	],
-	"dependencies": {
-		"@modelcontextprotocol/sdk": "^1.29.0",
-		"@sentry/node": "^10.66.0",
-		"package-json": "^10.0.1",
-		"zod": "^3.25.76"
-	},
-	"devDependencies": {
-		"@types/node": "^18.19.130",
-		"tsx": "^4.23.1",
-		"typescript": "^7.0.2"
-	}
+  "name": "npm-registry-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server exposing npm registry package metadata lookups, powered by the package-json package",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "npm",
+    "registry",
+    "package",
+    "package.json",
+    "metadata",
+    "sentry"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuchen814/npm-registry-mcp-server.git"
+  },
+  "homepage": "https://github.com/yuchen814/npm-registry-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/yuchen814/npm-registry-mcp-server/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "bin": {
+    "npm-registry-mcp-server": "./dist/server.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "prestart": "npm run build",
+    "start": "node --import ./dist/instrument.js ./dist/server.js",
+    "dev": "tsx ./server.ts",
+    "typecheck": "tsc --noEmit",
+    "inspect": "npx @modelcontextprotocol/inspector npx tsx ./server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@sentry/node": "^10.68.0",
+    "package-json": "^10.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "tsx": "^4.23.1",
+    "typescript": "^5.9.3"
+  }
 }
